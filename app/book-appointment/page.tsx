@@ -8,7 +8,13 @@ import { InquiryForm } from "@/components/inquiry-form";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { buildPageMetadata } from "@/lib/seo";
-import { HAZEL_FAQS, HAZEL_IMAGES, HAZEL_INFO, HAZEL_PACKAGE_ITEMS, HAZEL_SERVICES } from "@/lib/hazel-data";
+import { HAZEL_BRIDAL_SERVICES, HAZEL_FAQS, HAZEL_IMAGES, HAZEL_INFO, HAZEL_PACKAGE_ITEMS, HAZEL_SERVICES } from "@/lib/hazel-data";
+
+const BOOKABLE_NAMES = [
+  ...HAZEL_SERVICES.map((service) => service.name),
+  ...HAZEL_BRIDAL_SERVICES.map((service) => service.name),
+  ...HAZEL_PACKAGE_ITEMS.map((pkg) => pkg.name),
+];
 
 export const metadata = buildPageMetadata({
   title: "Book Appointment",
@@ -119,8 +125,8 @@ export default function BookAppointmentPage() {
                 { name: "notes", label: "Notes", type: "textarea", placeholder: "Add any extra details or references", span: 2, rows: 5, required: false },
               ]}
               queryPrefill={[
-                { param: "service", field: "serviceInterest" },
-                { param: "package", field: "serviceInterest" },
+                { param: "service", field: "serviceInterest", allowedValues: BOOKABLE_NAMES },
+                { param: "package", field: "serviceInterest", allowedValues: BOOKABLE_NAMES },
               ]}
               note="This page intentionally avoids real-time slots. Hazel will contact you after the request is received."
             />
