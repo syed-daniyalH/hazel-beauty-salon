@@ -9,6 +9,7 @@ import { InquiryForm } from "@/components/inquiry-form";
 import { PageHero } from "@/components/page-hero";
 import { PortfolioViewer } from "@/components/portfolio-viewer";
 import { SectionHeading } from "@/components/section-heading";
+import { ServiceCatalogJsonLd } from "@/components/service-catalog-jsonld";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   HAZEL_BRIDAL_DIARIES,
@@ -39,6 +40,7 @@ const bridalDiaryItems = HAZEL_BRIDAL_DIARIES.map((item) => ({
 export default function BridalPage() {
   return (
     <>
+      <ServiceCatalogJsonLd name="Hazel Beauty Salon bridal services" items={HAZEL_BRIDAL_SERVICES} />
       <PageHero
         eyebrow="Bridal Experience"
         title="Bridal beauty, thoughtfully yours."

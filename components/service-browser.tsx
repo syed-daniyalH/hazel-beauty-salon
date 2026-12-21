@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 
 import { ArrowUpRight, Search, Sparkles } from "lucide-react";
 
@@ -40,8 +40,10 @@ export function ServiceBrowser({ services }: { services: ServiceItem[] }) {
     };
   }, [selected]);
 
+  const deferredQuery = useDeferredValue(query);
+
   const visibleServices = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = deferredQuery.trim().toLowerCase();
 
     return services.filter((service) => {
       const matchesFilter = activeFilter === "all" || service.category === activeFilter;
@@ -54,7 +56,7 @@ export function ServiceBrowser({ services }: { services: ServiceItem[] }) {
 
       return matchesFilter && matchesQuery;
     });
-  }, [activeFilter, query, services]);
+  }, [activeFilter, deferredQuery, services]);
 
   const sections = useMemo(() => {
     return HAZEL_SERVICE_SECTIONS.map((section) => ({
@@ -217,9 +219,28 @@ export function ServiceBrowser({ services }: { services: ServiceItem[] }) {
           ) : (
             <div className="hazel-card p-8 text-center">
               <p className="hazel-kicker text-[color:var(--hazel-soft-gold)]">No matches</p>
-              <p className="mx-auto mt-4 max-w-2xl text-sm text-white/68">
-                We could not find a service matching your search. Try a broader term or choose a different filter.
+              <p className="mt-4 text-2xl leading-tight text-[color:var(--hazel-ivory)] md:text-3xl">
+                No services match {query.trim() ? <>&ldquo;{query.trim()}&rdquo;</> : "this filter"}
               </p>
+              <p className="mx-auto mt-4 max-w-2xl text-sm text-white/68">
+                Try a broader term or another category. If you have something specific in mind, Hazel can advise on
+                the right service.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-4">
+                <button
+                  type="button"
+                  className="hazel-button-primary"
+                  onClick={() => {
+                    setQuery("");
+                    setActiveFilter("all");
+                  }}
+                >
+                  Clear search and filters
+                </button>
+                <a className="hazel-button-secondary border-white/20" href={HAZEL_INFO.whatsappUrl} target="_blank" rel="noreferrer">
+                  Ask Hazel on WhatsApp
+                </a>
+              </div>
             </div>
           )}
         </div>

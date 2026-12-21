@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -80,10 +81,15 @@ export function SiteHeader() {
         )}
       >
         <div className="hazel-shell flex h-full items-center justify-between gap-4">
-          <Link href="/" className="group flex min-w-0 items-center gap-2 md:gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[color:var(--hazel-gold)] bg-[rgba(201,154,56,0.04)] text-[0.8rem] font-semibold tracking-[0.12em] text-[color:var(--hazel-gold)]">
-              H
-            </span>
+          <Link href="/" aria-label={`${HAZEL_INFO.name} home`} className="group flex min-w-0 items-center gap-2 md:gap-3">
+            <Image
+              src="/images/hazel-mark.png"
+              alt=""
+              width={40}
+              height={40}
+              priority
+              className="h-10 w-10 shrink-0 border border-[color:var(--hazel-gold)]/40"
+            />
             <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 md:hidden">
               HAZEL
             </span>
@@ -92,7 +98,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
             {HAZEL_PRIMARY_NAV_LINKS.map((link) => {
               const active = activePath === link.href;
               return (
@@ -142,9 +148,13 @@ export function SiteHeader() {
             <div className="relative flex min-h-screen flex-col">
               <div className="hazel-shell flex h-[72px] items-center justify-between border-b border-[color:rgba(201,154,56,0.12)]">
                 <Link href="/" className="group flex min-w-0 items-center gap-2 md:gap-3" onClick={closeMenu}>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[color:var(--hazel-gold)] bg-[rgba(201,154,56,0.04)] text-[0.8rem] font-semibold tracking-[0.12em] text-[color:var(--hazel-gold)]">
-                    H
-                  </span>
+                  <Image
+                    src="/images/hazel-mark.png"
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 shrink-0 border border-[color:var(--hazel-gold)]/40"
+                  />
                   <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 md:hidden">
                     HAZEL
                   </span>

@@ -692,6 +692,20 @@ export const HAZEL_COLLECTIONS: LookbookItem[] = [
   },
 ];
 
+/** Services highlighted on the home page, in display order. Build fails if an id doesn't exist (see check below). */
+export const HAZEL_FEATURED_SERVICE_IDS = [
+  "facial-gold-jelly",
+  "hair-layered-styling",
+  "makeup-hairstyling",
+  "waxing-eyebrows-upper-lips-forehead",
+] as const;
+
+for (const id of HAZEL_FEATURED_SERVICE_IDS) {
+  if (!HAZEL_SERVICES.some((service) => service.id === id)) {
+    throw new Error(`HAZEL_FEATURED_SERVICE_IDS references unknown service "${id}"`);
+  }
+}
+
 export const HAZEL_JOURNAL: JournalArticle[] = [
   {
     id: "bridal-trial",

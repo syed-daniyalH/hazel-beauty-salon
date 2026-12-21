@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { ServiceCatalogJsonLd } from "@/components/service-catalog-jsonld";
 import { buildPageMetadata } from "@/lib/seo";
 import { HAZEL_IMAGES, HAZEL_INFO, HAZEL_PACKAGE_ITEMS } from "@/lib/hazel-data";
 import { resolveHazelImageProps } from "@/lib/hazel-media";
@@ -22,6 +23,7 @@ export const metadata = buildPageMetadata({
 export default function PackagesPage() {
   return (
     <>
+      <ServiceCatalogJsonLd name="Hazel Beauty Salon packages" items={HAZEL_PACKAGE_ITEMS} />
       <PageHero
         eyebrow="Hazel Packages"
         title="Beauty packages, made simple."
