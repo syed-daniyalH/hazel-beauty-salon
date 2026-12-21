@@ -20,13 +20,22 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background: var(--hazel-bg);
+  color: var(--hazel-ivory);
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(circle at 10% 10%, rgba(201, 154, 56, 0.12), transparent 24%),
     radial-gradient(circle at 85% 12%, rgba(225, 187, 98, 0.08), transparent 22%),
-    linear-gradient(180deg, rgba(18, 18, 18, 0.72), rgba(7, 7, 7, 0.98)),
-    var(--hazel-bg);
-  color: var(--hazel-ivory);
-  font-family: var(--font-inter), Arial, sans-serif;
+    linear-gradient(180deg, rgba(18, 18, 18, 0.72), rgba(7, 7, 7, 0.98));
+  will-change: transform;
 }
 
 * {
