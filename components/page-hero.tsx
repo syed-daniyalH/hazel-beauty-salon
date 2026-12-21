@@ -79,7 +79,7 @@ export function PageHero({
               {primaryCta ? renderCta(primaryCta, "hazel-button-primary") : null}
               {secondaryCta ? renderCta(secondaryCta, "hazel-button-secondary") : null}
             </div>
-            {note ? <div className="mt-8 max-w-2xl border-l border-[color:var(--hazel-outline-strong)] pl-5 text-sm text-white/62">{note}</div> : null}
+            {note ? <div className="mt-8 max-w-2xl border-l border-[color:var(--hazel-outline-strong)] pl-5 text-sm text-white/65">{note}</div> : null}
           </div>
 
           <div className="relative">

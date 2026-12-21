@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, Gem, Leaf, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { editorialIconMap } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 import { HAZEL_EDITORIAL_CARDS, HAZEL_IMAGES, HAZEL_INFO } from "@/lib/hazel-data";
 
@@ -13,13 +14,6 @@ export const metadata = buildPageMetadata({
   path: "/experts",
   image: HAZEL_IMAGES.editEye,
 });
-
-const editorialIconMap = {
-  leaf: Leaf,
-  "badge-check": BadgeCheck,
-  sparkles: Sparkles,
-  gem: Gem,
-} as const;
 
 export default function ExpertsPage() {
   return (

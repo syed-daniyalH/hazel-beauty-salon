@@ -182,7 +182,7 @@ export function ServiceBrowser({ services }: { services: ServiceItem[] }) {
                             <p className="mt-4 text-sm text-white/68 md:text-base">{service.summary}</p>
 
                             {service.details?.length ? (
-                              <ul className="mt-5 space-y-2 text-sm text-white/62">
+                              <ul className="mt-5 space-y-2 text-sm text-white/65">
                                 {service.details.map((detail) => (
                                   <li key={detail} className="flex items-start gap-2">
                                     <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--hazel-soft-gold)]" strokeWidth={1.5} />

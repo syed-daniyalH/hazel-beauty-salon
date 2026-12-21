@@ -154,13 +154,13 @@ export function InquiryForm({
                   className="hazel-input border-x-0 border-t-0 px-0 py-3"
                 />
               )}
-              {field.helper ? <p className="text-xs text-white/45">{field.helper}</p> : null}
+              {field.helper ? <p className="text-xs text-white/60">{field.helper}</p> : null}
             </label>
           );
         })}
       </div>
 
-      {note ? <p className="mt-6 text-xs uppercase tracking-[0.16em] text-white/45">{note}</p> : null}
+      {note ? <p className="mt-6 text-xs uppercase tracking-[0.16em] text-white/60">{note}</p> : null}
 
       {success ? (
         <div className="mt-6 flex items-start gap-3 border border-[color:rgba(225,187,98,0.2)] bg-[color:rgba(201,154,56,0.08)] p-4 text-sm text-[color:var(--hazel-ivory)]">
@@ -178,7 +178,7 @@ export function InquiryForm({
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} /> : null}
           {submitLabel}
         </button>
-        <p className="text-xs uppercase tracking-[0.16em] text-white/42">
+        <p className="text-xs uppercase tracking-[0.16em] text-white/60">
           Your details are used only for Hazel to respond to your request.
         </p>
       </div>

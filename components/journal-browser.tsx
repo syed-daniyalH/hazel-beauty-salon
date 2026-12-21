@@ -144,7 +144,7 @@ export function JournalBrowser({
             <div className="p-6 pt-16 md:p-8">
               <p className="hazel-meta text-[color:var(--hazel-soft-gold)]">{selected.category}</p>
               <h3 className="mt-4 text-3xl leading-tight">{selected.title}</h3>
-              <p className="mt-3 text-xs uppercase tracking-[0.18em] text-white/45">{selected.readTime}</p>
+              <p className="mt-3 text-xs uppercase tracking-[0.18em] text-white/60">{selected.readTime}</p>
               <p className="mt-4 text-sm text-white/70 md:text-base">{selected.summary}</p>
               <div className="mt-6 space-y-4 text-sm text-white/68">
                 {selected.content.map((paragraph) => (

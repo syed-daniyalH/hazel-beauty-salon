@@ -2,7 +2,7 @@ import { Suspense } from "react";
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, Gem, Leaf, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { FaqAccordion } from "@/components/faq-accordion";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -17,6 +17,7 @@ import {
   HAZEL_IMAGES,
   HAZEL_INFO,
 } from "@/lib/hazel-data";
+import { editorialIconMap } from "@/lib/icons";
 import { resolveHazelImageProps } from "@/lib/hazel-media";
 
 export const metadata = buildPageMetadata({
@@ -26,13 +27,6 @@ export const metadata = buildPageMetadata({
   path: "/bridal",
   image: HAZEL_IMAGES.bridalHero,
 });
-
-const editorialIconMap = {
-  leaf: Leaf,
-  "badge-check": BadgeCheck,
-  sparkles: Sparkles,
-  gem: Gem,
-} as const;
 
 const bridalDiaryItems = HAZEL_BRIDAL_DIARIES.map((item) => ({
   id: item.id,

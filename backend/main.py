@@ -69,16 +69,16 @@ def store_submission(kind: str, payload: dict[str, object]) -> int:
 
 class ContactRequest(BaseModel):
     name: str = Field(min_length=2, max_length=120)
-    email: str | None = Field(default=None, max_length=254)
-    phone: str = Field(min_length=6, max_length=40)
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
     subject: str | None = Field(default=None, max_length=160)
     message: str = Field(min_length=5, max_length=4000)
 
 
 class AppointmentRequest(BaseModel):
     name: str = Field(min_length=2, max_length=120)
-    phone: str = Field(min_length=6, max_length=40)
-    email: str | None = Field(default=None, max_length=254)
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     serviceInterest: str = Field(min_length=2, max_length=200)
     preferredDate: str | None = Field(default=None, max_length=40)
     preferredTime: str | None = Field(default=None, max_length=40)
@@ -87,8 +87,8 @@ class AppointmentRequest(BaseModel):
 
 class BridalConsultationRequest(BaseModel):
     name: str = Field(min_length=2, max_length=120)
-    phone: str = Field(min_length=6, max_length=40)
-    email: str | None = Field(default=None, max_length=254)
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     eventType: str = Field(min_length=2, max_length=80)
     eventDate: str | None = Field(default=None, max_length=40)
     venue: str | None = Field(default=None, max_length=200)
@@ -98,8 +98,8 @@ class BridalConsultationRequest(BaseModel):
 
 class PackageEnquiryRequest(BaseModel):
     name: str = Field(min_length=2, max_length=120)
-    phone: str = Field(min_length=6, max_length=40)
-    email: str | None = Field(default=None, max_length=254)
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     package: str = Field(min_length=2, max_length=200)
     eventDate: str | None = Field(default=None, max_length=40)
     notes: str | None = Field(default=None, max_length=4000)
@@ -116,17 +116,12 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=configured_origins(),
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 
 initialize_database()
-
-
-@app.on_event("startup")
-def on_startup() -> None:
-    initialize_database()
 
 
 @app.get("/api/health")
@@ -170,29 +165,3 @@ def submit_package_enquiry(request: PackageEnquiryRequest) -> SubmissionResponse
     )
 
 
-@app.get("/api/submissions")
-def list_submissions(limit: int = 20) -> list[dict[str, object]]:
-    if limit < 1 or limit > 100:
-        raise HTTPException(status_code=400, detail="limit must be between 1 and 100")
-
-    with LOCK:
-        with get_connection() as connection:
-            rows = connection.execute(
-                """
-                SELECT id, kind, created_at, payload_json
-                FROM submissions
-                ORDER BY id DESC
-                LIMIT ?
-                """,
-                (limit,),
-            ).fetchall()
-
-    return [
-        {
-            "id": row["id"],
-            "kind": row["kind"],
-            "createdAt": row["created_at"],
-            "payload": json.loads(row["payload_json"]),
-        }
-        for row in rows
-    ]
