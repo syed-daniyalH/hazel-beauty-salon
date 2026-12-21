@@ -23,7 +23,7 @@ export default function BeautyJournalPage() {
         summary={
           <>
             The Hazel Journal is a concise space for bridal notes, hair guidance, and practical pricing explanations.
-            Open any article to read the full piece.
+            Open any article to read the full piece on its own page.
           </>
         }
         image={HAZEL_IMAGES.servicesStillLife}
@@ -37,7 +37,7 @@ export default function BeautyJournalPage() {
         articles={HAZEL_JOURNAL}
         eyebrow="Editorial archive"
         title="Read the Hazel notes"
-        summary="Use the category chips to narrow the archive, then open any article for the full editorial note."
+        summary="Use the category chips to narrow the archive, then open any article to read the full editorial note."
       />
 
       <section className="hazel-section pt-0">
