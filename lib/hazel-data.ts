@@ -67,52 +67,29 @@ export const HAZEL_INFO = {
 };
 
 export const HAZEL_IMAGES = {
-  homeHero:
-    "/hero-home.png",
-  servicesHero:
-    "/services-hero.jpg",
-  servicesStillLife:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuC5wlJOc20ZKe6PEDEfiFf5X3OWDt5IYUt6FDXuhmPBeMeZ762NVGwJssMB_msnpcowVfuIPplNxkoSlSQfaAVzyK1aDq5EHPf4zcGCPHfwjnpkvXFun2IfZPsDKBZt5-iCRiJ8_zHaXP6-z-8TwJCgR8b0tVz5cFd1mJgq_VNRum_HByyLgf87K1nVh4gbETT_FbJFXqXxqApJLDDtlUAzRtvIsO-KUocv_dik_SZQ5GxWpWERWBqYUA",
-  bridalHero:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBOjGpZcCPnBU4kX3XAOWlJZGpcz7bzmB4W6pGv1oQiNDXZGi0QTkCWWZq3esaJzhF_y8XUbNM3dhHkeUEDD-hVmnVVDnfK3YYgb1Y0hISo7BOT1K8yL_DUXMmn0snaxDJAVxK3gEpyqkKV_VbjWrK5oNPl36TakuljEDs1MaXQfj1-jCr9l9phsfLjgQdF0afqr7mkXEEmD-8SVAQ29GGHcTfMNP-87WHvXXOcLH3x9VttnExbHs9xkw",
-  bridalApproach:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDYg_sbxUDMkwzWzSwFcV4T3QCpjO9CHa_JhYDsJh842keA05qU7hVsqmeip5ULco2ZNmKWIqAfV5gC7BU1qXko0Sgmwfjx0we3O_QbL9FhdP9igkxJzO-bkgWmpXbrCDARTnASPzhVw99E0c6sgJJt2SLBYde6K_IzIjhC32QQpXkaRUBBo7q8OzVutOJq_omdC9I-LXKlY5VEyWhYllQuSrOde5BjfWDy6sKVd9KR9yN6Dq-50EIk0A",
-  bridalDiaryNikkah:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBqTrWQfi5pFhYOfPfP13Gqv4_qdizv9Hh4VVE3awcCVIffRgK7O8QrgTa5PvnkMreKpQ6juqAes5mb5asKGcCEsS2YikxEnX6q4kuVrIyEqnA29BbP7HQMsnR-X22X6fPBO908N8A-T5ASFX9UXYYBWqrD5xcHFECm3lUSAvjM3oXrzS-k4gpX8SqBPpLdPestLlKruZS9-3wsTzLloDFO_ikaAmEVFfCkCCrL_dZu_hp44RoebzH4PA",
-  packagesHero:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCHKJZ9EjINPYPlxfepvupo5kZKFg9h1-lGwsh_QWaTYHr5W4K-wXonvIRrk0WFj1EaTrPY8R1I0vCc2ci55CUoftpLNOVn2Z8GIMwaJjEEBw0n6YLXLW3vuzwyGp8WzP0I3myWw2uxLhV9Y-chJQzkgp1IPosbtyU5U0UuOJDQL68KMeAq5w9SDCVwo0EXn8_NZudeegvRFGzeMH9pkOOT4peLwNk3HIzvlf8oNsIUEvEKy9pLQDQTcw",
-  aboutHero:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBv66S_juRKSa4DhEEk3U9WcwM1_Dj831IFAGLTrfgkf0D8W8oVekth4N1tmgTcS3Mk9yAE_JWu1fTXrj8G9xJZmrEGVBfQHMV53jNEOEKP2TKDvleBrhuLtWQplOWDVeKg0aTzXW6oVrSlFBMZrEkAvxiNudkjFa4onwXnwKa85tXNXedZBzohvF0PBuOkEzqc7zhR3kmTCTlLtZXeRtmVdwKyCX0sbMDklWfgxc8A8ZuiEWM8g8GgJA",
-  aboutDetail:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBv66S_juRKSa4DhEEk3U9WcwM1_Dj831IFAGLTrfgkf0D8W8oVekth4N1tmgTcS3Mk9yAE_JWu1fTXrj8G9xJZmrEGVBfQHMV53jNEOEKP2TKDvleBrhuLtWQplOWDVeKg0aTzXW6oVrSlFBMZrEkAvxiNudkjFa4onwXnwKa85tXNXedZBzohvF0PBuOkEzqc7zhR3kmTCTlLtZXeRtmVdwKyCX0sbMDklWfgxc8A8ZuiEWM8g8GgJA",
-  editHero:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuB7UXjO48l1cEnOeeUvL0fPucfXUIEULx1EjpColcYU4ElKEvhjv41afq7w0iGc0pvBoshBw9le45TMkWEp9VLj1dAKIwp0PZbHogQu-tnPhFdzJfM4gWDxevOnXIxk9CEykDn0znd_WOAkKnEUju3mPqqGXaa5GFVO4nPaeH47qJHIGoVs875mIQfDkNTgDw4615HRqiNIT85nZlhCva8hfyRl2RupENU3fOm9Cs8nHYwWkZ4Tp2ejhA",
-  editDetail:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBGWWuNjKyqkBMI-cWsdHgGUNpqQGtfIjTkXC2ecQ4ydlRasQm3x8Mjn6HrjvKF_8AYI3lMgBDML855xsx_WX1XoTmBeJvH6tl9nWtYDjtNZaZzsCdwLOD96zazAZ4uztihouPG8rC-BHHAEy3UvuxJq2YdHg20L0qUOHJSpWArL3kdbKIY6LA_Qq_KGzAd_heFQxLR4kHy6lCd5qljQ1KJw3jb5_v9CnfQEWik2Jco7QfX4iGaSwu_rg",
-  editBridal:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDYg_sbxUDMkwzWzSwFcV4T3QCpjO9CHa_JhYDsJh842keA05qU7hVsqmeip5ULco2ZNmKWIqAfV5gC7BU1qXko0Sgmwfjx0we3O_QbL9FhdP9igkxJzO-bkgWmpXbrCDARTnASPzhVw99E0c6sgJJt2SLBYde6K_IzIjhC32QQpXkaRUBBo7q8OzVutOJq_omdC9I-LXKlY5VEyWhYllQuSrOde5BjfWDy6sKVd9KR9yN6Dq-50EIk0A",
-  editEye:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuADW6N5v57gikb5OICr4HikVw8taasp6XaPHGa7kJC1Wbc1pq6NCF7VYVGi6_jFqA995yBupix_fvX0cGUz_AydXSkUBlFiYG4mHvkfagG6SXIz8BrB4in0529RP0UpL2sw0MR4oD9leIeYh5uHeIYxpfvtYKS2-qQC8SjJCS6g46_rc3m4OlpH4U9XNVeUq0EfIWqJY5E6dErQMDXnAQmwdo1UFCkD7WdOe7gfsIdA4htVR9UVUikf0w",
-  editUpdo:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuB7UXjO48l1cEnOeeUvL0fPucfXUIEULx1EjpColcYU4ElKEvhjv41afq7w0iGc0pvBoshBw9le45TMkWEp9VLj1dAKIwp0PZbHogQu-tnPhFdzJfM4gWDxevOnXIxk9CEykDn0znd_WOAkKnEUju3mPqqGXaa5GFVO4nPaeH47qJHIGoVs875mIQfDkNTgDw4615HRqiNIT85nZlhCva8hfyRl2RupENU3fOm9Cs8nHYwWkZ4Tp2ejhA",
-  collectionVanity:
-    "https://lh3.googleusercontent.com/aida/AP1WRLtU8o4bOeCmNFWp3Oc_2TUoNLS6TfNknMy8mlKspgg4Wv4V8trEIvMDcM3Joyxp59T8qGF6zWHxk9Y_EQiUq1MRPv1-fJQVFQ4telRsourIeaC4bF1pilKQUNHMFDdogmMcV4X1ZrF7bIjCTLpXeWah1JUq80oBUERzse0ZWGPa4h48M-waHr9B8ZS6Rom7I7ncNoQKH6bQ7ZnIymC3_k_GID5ls9VUX8ZtITA_9URMNgGbsyif86CcoFyt",
-  collectionPalette:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDT_ldQDbAkRHeK1mhrpSoClQBcWtsAeYhJwp0K5T9C0wtHGBf1UoTGryUO0ISPwLVqKhds9GO9NleS1LkMj7YsXkmusN-FCXB39boIe-9AHGACmkGYsBV9S1xXSawMg8GkAfCZEaTE4Pcm-9O4_-YyMJTlvHOq6sXItIBi5XVI3QFASo0NclMSVihIbJlvyc0dQYjEAbokIX04VYFz5QNu2Ri_OhW_6uC26Z4aOK13smBY-9-mtN8YbQ",
-  collectionTexture:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBAjQcoMd0HaVIOO5bnVrd0FDYJ3Cr2cTIdHgJYwdrL2bcHkxg_LPC-zFpsy7ViscaRtgfAkUlY29jrfn3QcSn1NSej4PdmULZ43Gd1n8kxl7VK1YufGd8rcEyPbwrm8ntFVDhPHftffUApwnAjlOZDxcDtD6FakKxoySxCcUxcdiKvDCpZC6G2R8jn-OS1G49SJXYmFhi5KDVQk8-ZK9Dx7ud0donggaVLh4Yvhjxj-D5KImNvqjEhcg",
-  collectionBottles:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuA6UZ6dvyHOufl6XA6totIPSRCnLaLFlltz6W6LmIQG6TMawKC1s2jK19RTNDtKX4sZCcVId4nftSj_fKibTgvaUsSY1HXd7YG4ul7-BMygjwAtJkPxS3N5OiDO03QaI-sitxUIiJ4J2bDIKJOFYnkrSQr9da6Cx3es2OnTZSLlaLZxMu9h-qPGsMGtZvB9ZrW-PM_7ZtGUrdX4KDTUcdKOGaXJKGCjbZssTbXeg6lTnMu8VjxxT6We-Q",
-  collectionEye:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuAqLpafSRDfiUtUwowiIoNsd3LqW1omXixzJvhESriHmuEpbf-81-BgJT1O--aMXar105S1DzmGhWzT9xJk7I5nFoB1zX5CV2T1J3cun8zpRwUzOt80Y4xQYi8WzBdKygxf2Xx2XrNdClPfHsjTfkoTfKwNwj12l8F2ErWlE8BZAWPeFf0zad3Wie3Vj2jMrgMiRpQz8cyvP12sz_LzU8EsjVsGv0Ko1GUcw0aEvZ7fh7cceb1BPR02-Q",
-  collectionBridal:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCyskjrBy-9jjPke3yJ8yxXsCbFWxOCtJMTjs91GS7yO5xvIHhDdG4_IMHf_k6_1-GZ1dqOYluRe2e0AxctBOKQk3dW0LbXeE6XDfwFgiuB89ZZZbKk2sKksDGhPYBZJpzh9TBSkNS8uGTkZioiIhXOrtj4-5eAlKru7YxHhr9ASGVQvLFjSYbXaWAqskTj4oUbVMMtWvz6flZsSN4ir91-02-OVQwVvOKANjrHpNuftKE8cXtQoc7Dmw",
-  collectionNikkah:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuA_WY0187DkuvFTBCHCmTsCbiVLLM_MyHdzyU31Zmy4xKN6Pn3Qvijei8trnniiHiIlfMDcTDUCqT8YcT_yvtjuyrY6thcdfsdlU8Zem490Hg-WHeOBhXrAZJ2x30sZrJAcqkgRK8rJcMA6KDmSbZUVRIC20RVUjp7q87UxlcvnIy4rdmbv6R3fGUq2wiFAS_v0dCOXFTSrig2o8ou1wezwCpIOJF0BD5-TJv3LtKWPMzgXKJ01omvRqw",
-  collectionBarat:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCgvk6Y6EveGaXql56g3iR5MlK_7hAeWGXk-fVX9l8P0mH83fP7DRJD6Gu-5VtAPiYzS_nHzw8XZ1YkWPahxVtc5ulYasjy_omgGkFqvo4RmLCREBUCKoyc5UMhlcwKRyhiJ89bk0EH4EuT2EZq02mSOCTIrByZ_Q7z5N55toMfNmPprElKneC4HEHYHmvPaMknvT3z0Jtq75pUZ3S6vtZTOvHIZk85D9qH3zuLOdrUELDB0_Rzh-R1_w",
-  map:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuC5Mq2anbIV9K8vOJky_ntbjoylq0P09meuJx7ovgxzS08ry5UnHQsMrl0mwfF8Ml4rOt6l0IbqMi3V2vyNiSO3fJP3BVZTg5er3Fww2Gea41KpIzVPtAxzyW2anMfOkFT9-zRTYyT5-ufQzBZvzevobjJiap-0LIu_efET3PubjYzOaAbcMQOgg9aHJHBA2iL9rV97a3UrCESJ7_skGV_vKVk_vx63-lTLtWLXhQ0r3oYRFPjjr_Qfcw",
+  homeHero: "/hero-home.png",
+  servicesHero: "/images/salon/services-still-life.jpg",
+  servicesStillLife: "/images/salon/services-still-life.jpg",
+  bridalHero: "/images/salon/bridal-hero.jpg",
+  bridalApproach: "/images/salon/bridal-approach.jpg",
+  bridalDiaryNikkah: "/images/salon/bridal-diary-nikkah.jpg",
+  packagesHero: "/images/salon/packages-hero.jpg",
+  aboutHero: "/images/salon/about-hero.jpg",
+  aboutDetail: "/images/salon/about-hero.jpg",
+  editHero: "/images/salon/edit-hero.jpg",
+  editDetail: "/images/salon/edit-detail.jpg",
+  editBridal: "/images/salon/bridal-approach.jpg",
+  editEye: "/images/salon/edit-eye.jpg",
+  editUpdo: "/images/salon/edit-hero.jpg",
+  collectionVanity: "/images/salon/collection-vanity.jpg",
+  collectionPalette: "/images/salon/collection-palette.jpg",
+  collectionTexture: "/images/salon/collection-texture.jpg",
+  collectionBottles: "/images/salon/collection-bottles.jpg",
+  collectionEye: "/images/salon/collection-eye.jpg",
+  collectionBridal: "/images/salon/collection-bridal.jpg",
+  collectionNikkah: "/images/salon/collection-nikkah.jpg",
+  collectionBarat: "/images/salon/collection-barat.jpg",
+  map: "/images/salon/map.jpg",
 };
 
 export const HAZEL_EDITORIAL_CARDS: EditorialCard[] = [
