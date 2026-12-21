@@ -2,6 +2,28 @@ import { ChevronDown } from "lucide-react";
 
 import { FaqItem } from "@/lib/types";
 
+function FaqJsonLd({ items }: { items: FaqItem[] }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 export function FaqAccordion({
   items,
   title = "Frequently asked questions",
@@ -11,6 +33,7 @@ export function FaqAccordion({
 }) {
   return (
     <section className="hazel-section">
+      <FaqJsonLd items={items} />
       <div className="hazel-shell">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div className="max-w-xl">
@@ -29,7 +52,7 @@ export function FaqAccordion({
                   <span className="text-sm font-medium text-[color:var(--hazel-ivory)] md:text-base">
                     {item.question}
                   </span>
-                  <ChevronDown className="h-4 w-4 shrink-0 text-[color:var(--hazel-soft-gold)] transition group-open:rotate-180" strokeWidth={1.5} />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-[color:var(--hazel-soft-gold)] transition-transform duration-300 group-open:rotate-180" strokeWidth={1.5} />
                 </summary>
                 <div className="border-t border-white/10 px-5 pb-5 pt-4 text-sm text-white/70 md:text-base">
                   {item.answer}

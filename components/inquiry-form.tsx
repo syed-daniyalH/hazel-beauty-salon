@@ -174,7 +174,7 @@ export function InquiryForm({
       ) : null}
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={submitting} className="hazel-button-primary disabled:cursor-not-allowed disabled:opacity-60">
+        <button type="submit" disabled={submitting || !!success} className="hazel-button-primary disabled:cursor-not-allowed disabled:opacity-60">
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} /> : null}
           {submitLabel}
         </button>
