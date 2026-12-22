@@ -113,15 +113,22 @@ export function SiteFooter() {
                   <Mail className="h-4 w-4 shrink-0 text-[color:var(--hazel-soft-gold)]" strokeWidth={1.5} />
                   <span>{HAZEL_INFO.email}</span>
                 </a>
-                <p className="pt-2 text-white/60">Instagram {HAZEL_INFO.instagram}</p>
+                <a
+                  className="flex items-center gap-3 pt-2 transition hover:text-[color:var(--hazel-soft-gold)]"
+                  href={`https://instagram.com/${HAZEL_INFO.instagram.replace("@", "")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>Instagram {HAZEL_INFO.instagram}</span>
+                </a>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/40 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Hazel Beauty Salon. All rights reserved.</p>
-          <p>Johar Town, Lahore · Appointment requests only.</p>
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
+          <p className="text-white/60">© 2026 Hazel Beauty Salon. All rights reserved.</p>
+          <p className="text-white/60">Johar Town, Lahore · Appointment requests only.</p>
         </div>
       </div>
     </footer>

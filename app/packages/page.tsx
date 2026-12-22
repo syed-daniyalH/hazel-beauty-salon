@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { ServiceCatalogJsonLd } from "@/components/service-catalog-jsonld";
 import { buildPageMetadata } from "@/lib/seo";
 import { HAZEL_IMAGES, HAZEL_INFO, HAZEL_PACKAGE_ITEMS } from "@/lib/hazel-data";
 import { resolveHazelImageProps } from "@/lib/hazel-media";
@@ -22,6 +23,7 @@ export const metadata = buildPageMetadata({
 export default function PackagesPage() {
   return (
     <>
+      <ServiceCatalogJsonLd name="Hazel Beauty Salon packages" items={HAZEL_PACKAGE_ITEMS} />
       <PageHero
         eyebrow="Hazel Packages"
         title="Beauty packages, made simple."
@@ -64,7 +66,7 @@ export default function PackagesPage() {
                     <p className="hazel-meta text-[color:var(--hazel-soft-gold)]">{pkg.priceLabel}</p>
                     <h3 className="mt-3 text-2xl leading-tight">{pkg.name}</h3>
                     <p className="mt-3 text-sm text-white/68">{pkg.summary}</p>
-                    <ul className="mt-4 space-y-2 text-sm text-white/62">
+                    <ul className="mt-4 space-y-2 text-sm text-white/65">
                       {pkg.includes.map((item) => (
                         <li key={item} className="flex items-center gap-2">
                           <span className="h-1.5 w-1.5 bg-[color:var(--hazel-soft-gold)]" />
@@ -72,7 +74,7 @@ export default function PackagesPage() {
                         </li>
                       ))}
                     </ul>
-                    {pkg.note ? <p className="mt-4 text-xs text-white/44">{pkg.note}</p> : null}
+                    {pkg.note ? <p className="mt-4 text-xs text-white/60">{pkg.note}</p> : null}
                     <div className="mt-6 flex flex-wrap gap-4">
                       <Link className="hazel-button-primary" href={`/packages?package=${encodeURIComponent(pkg.name)}#package-form`}>
                         Enquire

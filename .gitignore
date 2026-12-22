@@ -26,3 +26,4 @@ server.ts
 vite.config.ts
 metadata.json
 bun.lock
+backend/*.sqlite3-*

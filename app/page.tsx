@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, Gem, Leaf, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { FaqAccordion } from "@/components/faq-accordion";
 import { HomeHero } from "@/components/home-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { editorialIconMap } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 import { resolveHazelImageProps } from "@/lib/hazel-media";
 import {
@@ -13,6 +14,7 @@ import {
   HAZEL_HERO_SERVICE_TILES,
   HAZEL_INFO,
   HAZEL_PACKAGE_ITEMS,
+  HAZEL_FEATURED_SERVICE_IDS,
   HAZEL_SERVICES,
 } from "@/lib/hazel-data";
 
@@ -23,21 +25,10 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
-const editorialIconMap = {
-  leaf: Leaf,
-  "badge-check": BadgeCheck,
-  sparkles: Sparkles,
-  gem: Gem,
-} as const;
-
 export default function HomePage() {
-  const featuredServiceIds = new Set([
-    "facial-gold-jelly",
-    "hair-layered-styling",
-    "makeup-hairstyling",
-    "waxing-eyebrows-upper-lips-forehead",
-  ]);
-  const featuredServices = HAZEL_SERVICES.filter((service) => featuredServiceIds.has(service.id));
+  const featuredServices = HAZEL_FEATURED_SERVICE_IDS.map((id) => HAZEL_SERVICES.find((service) => service.id === id)).filter(
+    (service): service is (typeof HAZEL_SERVICES)[number] => Boolean(service),
+  );
   const featuredPackages = HAZEL_PACKAGE_ITEMS.slice(0, 2);
 
   return (
@@ -155,7 +146,7 @@ export default function HomePage() {
                     <p className="hazel-meta text-[color:var(--hazel-soft-gold)]">{pkg.priceLabel}</p>
                     <h3 className="mt-3 text-2xl leading-tight">{pkg.name}</h3>
                     <p className="mt-3 text-sm text-white/68">{pkg.summary}</p>
-                    <ul className="mt-4 space-y-2 text-sm text-white/62">
+                    <ul className="mt-4 space-y-2 text-sm text-white/65">
                       {pkg.includes.map((item) => (
                         <li key={item} className="flex items-center gap-2">
                           <span className="h-1.5 w-1.5 bg-[color:var(--hazel-soft-gold)]" />

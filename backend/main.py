@@ -2,21 +2,34 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
-from contextlib import contextmanager
-from datetime import datetime, timezone
+import time
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager, contextmanager
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from threading import Lock
-from typing import Generator, Literal
+from typing import AsyncIterator, Generator
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = BASE_DIR / "hazel_submissions.sqlite3"
 LOCK = Lock()
+
+# Rate limiting: each client IP may submit RATE_LIMIT_MAX forms per RATE_LIMIT_WINDOW seconds.
+RATE_LIMIT_MAX = int(os.environ.get("HAZEL_RATE_LIMIT_MAX", "5"))
+RATE_LIMIT_WINDOW = int(os.environ.get("HAZEL_RATE_LIMIT_WINDOW_SECONDS", "60"))
+# Only trust X-Forwarded-For when the API runs behind a known reverse proxy.
+TRUST_PROXY = os.environ.get("HAZEL_TRUST_PROXY", "").lower() in {"1", "true", "yes"}
+_rate_lock = Lock()
+_rate_hits: dict[str, deque[float]] = defaultdict(deque)
+
+TAG_PATTERN = re.compile(r"<[^>]*>")
 
 
 def configured_origins() -> list[str]:
@@ -34,6 +47,7 @@ def configured_origins() -> list[str]:
 def get_connection() -> Generator[sqlite3.Connection, None, None]:
     connection = sqlite3.connect(DATABASE_PATH)
     try:
+        connection.execute("PRAGMA journal_mode=WAL")
         connection.row_factory = sqlite3.Row
         yield connection
         connection.commit()
@@ -67,42 +81,111 @@ def store_submission(kind: str, payload: dict[str, object]) -> int:
             return int(cursor.lastrowid)
 
 
-class ContactRequest(BaseModel):
+def client_ip(request: Request) -> str:
+    if TRUST_PROXY:
+        forwarded = request.headers.get("x-forwarded-for")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def rate_limit(request: Request) -> None:
+    key = client_ip(request)
+    now = time.monotonic()
+    with _rate_lock:
+        hits = _rate_hits[key]
+        while hits and now - hits[0] > RATE_LIMIT_WINDOW:
+            hits.popleft()
+        if len(hits) >= RATE_LIMIT_MAX:
+            retry_after = max(1, int(RATE_LIMIT_WINDOW - (now - hits[0])))
+            raise HTTPException(
+                status_code=429,
+                detail="Too many requests. Please wait a minute and try again.",
+                headers={"Retry-After": str(retry_after)},
+            )
+        hits.append(now)
+        # Keep memory bounded: drop idle clients.
+        if len(_rate_hits) > 10_000:
+            for stale in [ip for ip, q in _rate_hits.items() if not q or now - q[-1] > RATE_LIMIT_WINDOW]:
+                _rate_hits.pop(stale, None)
+
+
+class HazelForm(BaseModel):
+    """Shared cleanup: trim whitespace, strip HTML tags, and turn blank optional fields into None."""
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def clean_text(cls, value: object) -> object:
+        if isinstance(value, str):
+            cleaned = TAG_PATTERN.sub("", value).strip()
+            return cleaned or None
+        return value
+
+
+def validate_future_date(value: str | None) -> str | None:
+    if value is None:
+        return None
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError as error:
+        raise ValueError("Date must be in YYYY-MM-DD format.") from error
+    # Allow one day of slack for visitors in time zones ahead of the server.
+    if parsed < date.today() - timedelta(days=1):
+        raise ValueError("Date cannot be in the past.")
+    return parsed.isoformat()
+
+
+class ContactRequest(HazelForm):
     name: str = Field(min_length=2, max_length=120)
-    email: str | None = Field(default=None, max_length=254)
-    phone: str = Field(min_length=6, max_length=40)
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
     subject: str | None = Field(default=None, max_length=160)
     message: str = Field(min_length=5, max_length=4000)
 
 
-class AppointmentRequest(BaseModel):
+class AppointmentRequest(HazelForm):
     name: str = Field(min_length=2, max_length=120)
-    phone: str = Field(min_length=6, max_length=40)
-    email: str | None = Field(default=None, max_length=254)
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     serviceInterest: str = Field(min_length=2, max_length=200)
     preferredDate: str | None = Field(default=None, max_length=40)
-    preferredTime: str | None = Field(default=None, max_length=40)
+    preferredTime: str | None = Field(default=None, max_length=40, pattern=r"^\d{2}:\d{2}$")
     notes: str | None = Field(default=None, max_length=4000)
 
+    @field_validator("preferredDate")
+    @classmethod
+    def check_date(cls, value: str | None) -> str | None:
+        return validate_future_date(value)
 
-class BridalConsultationRequest(BaseModel):
+
+class BridalConsultationRequest(HazelForm):
     name: str = Field(min_length=2, max_length=120)
-    phone: str = Field(min_length=6, max_length=40)
-    email: str | None = Field(default=None, max_length=254)
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     eventType: str = Field(min_length=2, max_length=80)
     eventDate: str | None = Field(default=None, max_length=40)
     venue: str | None = Field(default=None, max_length=200)
     look: str | None = Field(default=None, max_length=200)
     notes: str | None = Field(default=None, max_length=4000)
 
+    @field_validator("eventDate")
+    @classmethod
+    def check_date(cls, value: str | None) -> str | None:
+        return validate_future_date(value)
 
-class PackageEnquiryRequest(BaseModel):
+
+class PackageEnquiryRequest(HazelForm):
     name: str = Field(min_length=2, max_length=120)
-    phone: str = Field(min_length=6, max_length=40)
-    email: str | None = Field(default=None, max_length=254)
+    phone: str = Field(min_length=6, max_length=40, pattern=r"^\+?[\d\s\-()]{6,40}$")
+    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     package: str = Field(min_length=2, max_length=200)
     eventDate: str | None = Field(default=None, max_length=40)
     notes: str | None = Field(default=None, max_length=4000)
+
+    @field_validator("eventDate")
+    @classmethod
+    def check_date(cls, value: str | None) -> str | None:
+        return validate_future_date(value)
 
 
 class SubmissionResponse(BaseModel):
@@ -110,23 +193,22 @@ class SubmissionResponse(BaseModel):
     submissionId: int
 
 
-app = FastAPI(title="Hazel Beauty Salon API", version="1.0.0")
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    initialize_database()
+    yield
+
+
+app = FastAPI(title="Hazel Beauty Salon API", version="1.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=configured_origins(),
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
-
-initialize_database()
-
-
-@app.on_event("startup")
-def on_startup() -> None:
-    initialize_database()
 
 
 @app.get("/api/health")
@@ -134,7 +216,7 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.post("/api/contact", response_model=SubmissionResponse)
+@app.post("/api/contact", response_model=SubmissionResponse, dependencies=[Depends(rate_limit)])
 def submit_contact(request: ContactRequest) -> SubmissionResponse:
     submission_id = store_submission("contact", request.model_dump())
     return SubmissionResponse(
@@ -143,7 +225,7 @@ def submit_contact(request: ContactRequest) -> SubmissionResponse:
     )
 
 
-@app.post("/api/appointment-requests", response_model=SubmissionResponse)
+@app.post("/api/appointment-requests", response_model=SubmissionResponse, dependencies=[Depends(rate_limit)])
 def submit_appointment_request(request: AppointmentRequest) -> SubmissionResponse:
     submission_id = store_submission("appointment-request", request.model_dump())
     return SubmissionResponse(
@@ -152,7 +234,7 @@ def submit_appointment_request(request: AppointmentRequest) -> SubmissionRespons
     )
 
 
-@app.post("/api/bridal-consultations", response_model=SubmissionResponse)
+@app.post("/api/bridal-consultations", response_model=SubmissionResponse, dependencies=[Depends(rate_limit)])
 def submit_bridal_consultation(request: BridalConsultationRequest) -> SubmissionResponse:
     submission_id = store_submission("bridal-consultation", request.model_dump())
     return SubmissionResponse(
@@ -161,7 +243,7 @@ def submit_bridal_consultation(request: BridalConsultationRequest) -> Submission
     )
 
 
-@app.post("/api/package-enquiries", response_model=SubmissionResponse)
+@app.post("/api/package-enquiries", response_model=SubmissionResponse, dependencies=[Depends(rate_limit)])
 def submit_package_enquiry(request: PackageEnquiryRequest) -> SubmissionResponse:
     submission_id = store_submission("package-enquiry", request.model_dump())
     return SubmissionResponse(
@@ -170,29 +252,3 @@ def submit_package_enquiry(request: PackageEnquiryRequest) -> SubmissionResponse
     )
 
 
-@app.get("/api/submissions")
-def list_submissions(limit: int = 20) -> list[dict[str, object]]:
-    if limit < 1 or limit > 100:
-        raise HTTPException(status_code=400, detail="limit must be between 1 and 100")
-
-    with LOCK:
-        with get_connection() as connection:
-            rows = connection.execute(
-                """
-                SELECT id, kind, created_at, payload_json
-                FROM submissions
-                ORDER BY id DESC
-                LIMIT ?
-                """,
-                (limit,),
-            ).fetchall()
-
-    return [
-        {
-            "id": row["id"],
-            "kind": row["kind"],
-            "createdAt": row["created_at"],
-            "payload": json.loads(row["payload_json"]),
-        }
-        for row in rows
-    ]

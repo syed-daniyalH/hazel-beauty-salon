@@ -4,6 +4,7 @@ import { ArrowUpRight, MessageCircleMore } from "lucide-react";
 
 import { FaqAccordion } from "@/components/faq-accordion";
 import { ServiceBrowser } from "@/components/service-browser";
+import { ServiceCatalogJsonLd } from "@/components/service-catalog-jsonld";
 import { buildPageMetadata } from "@/lib/seo";
 import { HAZEL_FAQS, HAZEL_IMAGES, HAZEL_INFO, HAZEL_SERVICES } from "@/lib/hazel-data";
 import { resolveHazelImageProps } from "@/lib/hazel-media";
@@ -19,6 +20,7 @@ export const metadata = buildPageMetadata({
 export default function ServicesPage() {
   return (
     <div className="bg-[color:var(--hazel-bg)]">
+      <ServiceCatalogJsonLd name="Hazel Beauty Salon service menu" items={HAZEL_SERVICES} />
       <section className="relative isolate overflow-hidden bg-[color:var(--hazel-bg)] pt-10 md:pt-20">
         <div className="hazel-shell">
           <div className="grid items-center gap-10 lg:grid-cols-[0.94fr_1.06fr]">

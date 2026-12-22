@@ -1,15 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
 import { resolveHazelImageProps } from "@/lib/hazel-media";
 import { JournalArticle } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-import { ModalShell } from "./modal-shell";
 
 export function JournalBrowser({
   articles,
@@ -23,22 +22,6 @@ export function JournalBrowser({
   summary: string;
 }) {
   const [filter, setFilter] = useState("all");
-  const [selected, setSelected] = useState<JournalArticle | null>(null);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelected(null);
-      }
-    };
-
-    if (selected) {
-      window.addEventListener("keydown", onKeyDown);
-    }
-
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected]);
-
   const categories = useMemo(() => ["all", ...new Set(articles.map((article) => article.category))], [articles]);
 
   const visibleArticles = useMemo(() => {
@@ -65,6 +48,7 @@ export function JournalBrowser({
                   key={category}
                   type="button"
                   onClick={() => setFilter(category)}
+                  aria-pressed={filter === category}
                   className={cn(
                     "border px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition",
                     filter === category
@@ -84,11 +68,10 @@ export function JournalBrowser({
         <div className="hazel-shell">
           <div className="grid gap-5 lg:grid-cols-2">
             {visibleArticles.map((article) => (
-              <button
+              <Link
                 key={article.id}
-                type="button"
-                onClick={() => setSelected(article)}
-                className="group overflow-hidden border border-white/10 bg-[color:var(--hazel-charcoal)] text-left"
+                href={`/beauty-journal/${article.id}`}
+                className="group overflow-hidden border border-white/10 bg-[color:var(--hazel-charcoal)] text-left transition hover:border-[color:var(--hazel-gold)]"
               >
                 <div className="grid gap-0 md:grid-cols-[0.92fr_1.08fr]">
                   <div className="relative min-h-[16rem] overflow-hidden">
@@ -122,48 +105,12 @@ export function JournalBrowser({
                     </span>
                   </div>
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <ModalShell open={selected !== null} onClose={() => setSelected(null)} panelClassName="max-w-6xl">
-        {selected ? (
-          <div className="grid lg:grid-cols-[1fr_0.9fr]">
-            <div className="relative min-h-[18rem] lg:min-h-full">
-              <Image
-                {...resolveHazelImageProps(selected.image)}
-                src={selected.image}
-                alt={selected.title}
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/18 to-transparent" />
-            </div>
-            <div className="p-6 pt-16 md:p-8">
-              <p className="hazel-meta text-[color:var(--hazel-soft-gold)]">{selected.category}</p>
-              <h3 className="mt-4 text-3xl leading-tight">{selected.title}</h3>
-              <p className="mt-3 text-xs uppercase tracking-[0.18em] text-white/45">{selected.readTime}</p>
-              <p className="mt-4 text-sm text-white/70 md:text-base">{selected.summary}</p>
-              <div className="mt-6 space-y-4 text-sm text-white/68">
-                {selected.content.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  className="hazel-button-secondary border-white/20"
-                >
-                  Close article
-                </button>
-              </div>
-            </div>
-          </div>
-        ) : null}
-      </ModalShell>
     </>
   );
 }

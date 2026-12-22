@@ -161,7 +161,7 @@ export function HomeHero() {
             </motion.div>
 
             <motion.div
-              className="mt-8 max-w-2xl border-l border-[color:var(--hazel-outline-strong)] pl-5 text-sm text-white/62"
+              className="mt-8 max-w-2xl border-l border-[color:var(--hazel-outline-strong)] pl-5 text-sm text-white/65"
               variants={contentItemVariants}
             >
               <p>{HAZEL_INFO.byAppointmentNote} Use WhatsApp or the request form to confirm availability.</p>

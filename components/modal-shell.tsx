@@ -1,11 +1,13 @@
 "use client";
 
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useCallback, useEffect, useRef } from "react";
 
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function ModalShell({
   open,
@@ -18,23 +20,47 @@ export function ModalShell({
   children: ReactNode;
   panelClassName?: string;
 }) {
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
+  const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<Element | null>(null);
 
+  const trapFocus = useCallback((event: KeyboardEvent) => {
+    if (event.key === "Escape") {
+      onClose();
+      return;
+    }
+    if (event.key !== "Tab" || !panelRef.current) return;
+    const focusable = Array.from(panelRef.current.querySelectorAll(FOCUSABLE)) as HTMLElement[];
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }, [onClose]);
+
+  useEffect(() => {
     if (open) {
+      triggerRef.current = document.activeElement;
       document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keydown", trapFocus);
+      requestAnimationFrame(() => {
+        const close = panelRef.current?.querySelector<HTMLElement>('button[aria-label="Close dialog"]');
+        close?.focus();
+      });
     }
 
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", trapFocus);
+      if (!open && triggerRef.current instanceof HTMLElement) {
+        triggerRef.current.focus();
+      }
     };
-  }, [open, onClose]);
+  }, [open, trapFocus]);
 
   return (
     <AnimatePresence>
@@ -46,9 +72,12 @@ export function ModalShell({
           transition={{ duration: 0.22 }}
           className="fixed inset-0 z-50 bg-[color:rgba(7,7,7,0.92)] backdrop-blur-[40px]"
           onClick={onClose}
+          role="dialog"
+          aria-modal="true"
         >
           <div className="hazel-shell flex min-h-screen items-center justify-center py-6 md:py-10">
             <motion.div
+              ref={panelRef}
               initial={{ y: 20, opacity: 0, scale: 0.98 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 12, opacity: 0, scale: 0.98 }}

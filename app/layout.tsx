@@ -12,14 +12,14 @@ import "./globals.css";
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
@@ -57,9 +57,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen overflow-x-hidden bg-[color:var(--hazel-bg)] text-[color:var(--hazel-ivory)] antialiased">
+        <a href="#main" className="skip-to-content">Skip to content</a>
         <SiteHeader />
         <LocalBusinessJsonLd />
-        <main className="relative z-0 pt-[72px] md:pt-[84px]">{children}</main>
+        <main id="main" className="relative z-0 pt-[72px] md:pt-[84px]">{children}</main>
         <SiteFooter />
         <ConciergeButton />
       </body>
